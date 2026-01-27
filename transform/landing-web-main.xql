@@ -1,0 +1,12 @@
+import module namespace m='http://www.tei-c.org/pm/models/landing/web' at 'landing-web.xql';
+
+declare variable $xml external;
+
+declare variable $parameters external;
+
+let $options := map {
+    "styles": ["transform/landing.css"],
+    "collection": "/db/apps/wvh/transform",
+    "parameters": if (exists($parameters)) then $parameters else map {}
+}
+return m:transform($options, $xml)
