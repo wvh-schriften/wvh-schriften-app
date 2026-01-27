@@ -1,0 +1,31 @@
+<template>
+    ---json
+    {
+        "templating": {
+            "extends": "templates/layouts/content.html"
+        },
+        "features": {
+            "toc": {
+                "enabled": true
+            },
+            "edition-navigation": {
+                "navigation": false,
+                "in-correspondence": false
+            },
+            "timeline": {
+                "enabled": false,
+                "document-view": false
+            },
+            "toolbar": {
+                "navigation": false
+            },
+            "register": {
+                "enabled": true
+            }
+        }
+    }
+    ---
+    <div class="center">
+        <pb-view src="document1" append-footnotes="append-footnotes" subscribe="transcription" emit="transcription" direction="[[$context?defaults?direction]]"/>
+    </div>
+</template>
